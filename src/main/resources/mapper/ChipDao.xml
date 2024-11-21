@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ChipDao">
+  <resultMap id="BaseResultMap" type="com.example.entity.Chip">
+    <id column="CHIPCODE" jdbcType="VARCHAR" property="chipcode" />
+    <result column="CHIPNOTE" jdbcType="VARCHAR" property="chipnote" />
+    <result column="CHIPWIDTH" jdbcType="VARCHAR" property="chipwidth" />
+    <result column="CHIPHEIGHT" jdbcType="VARCHAR" property="chipheight" />
+    <result column="CHIPTHINKNESS" jdbcType="VARCHAR" property="chipthinkness" />
+    <result column="CHIPPINHEIGHT" jdbcType="VARCHAR" property="chippinheight" />
+    <result column="MD5" jdbcType="VARCHAR" property="md5" />
+    <result column="UPDATETIME" jdbcType="TIMESTAMP" property="updatetime" />
+    <result column="IMAGEFILE" jdbcType="VARCHAR" property="imagefile" />
+    <result column="GRIPPERFILE" jdbcType="VARCHAR" property="gripperfile" />
+    <result column="FIXTURENAME" jdbcType="VARCHAR" property="fixturename" />
+    <result column="FIXTUREWIDTH" jdbcType="VARCHAR" property="fixturewidth" />
+    <result column="FIXTUREWIDTHCODE" jdbcType="VARCHAR" property="fixturewidthcode" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    CHIPCODE, CHIPNOTE, CHIPWIDTH, CHIPHEIGHT, CHIPTHINKNESS, CHIPPINHEIGHT, MD5, UPDATETIME, 
+    IMAGEFILE, GRIPPERFILE
+  </sql>
+  <select id="selectByExample" parameterType="com.example.entity.ChipExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from chip
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <if test="limit != null">
+      <if test="offset != null">
+        limit ${offset}, ${limit}
+      </if>
+      <if test="offset == null">
+        limit ${limit}
+      </if>
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from chip
+    where CHIPCODE = #{chipcode,jdbcType=VARCHAR}
+  </select>
+  <select id="selectAll" resultType="com.example.entity.Chip">
+    select
+        *
+    from chip
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from chip
+    where CHIPCODE = #{chipcode,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.example.entity.ChipExample">
+    delete from chip
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.example.entity.Chip">
+    insert into chip (CHIPCODE, CHIPNOTE, CHIPWIDTH, 
+      CHIPHEIGHT, CHIPTHINKNESS, CHIPPINHEIGHT, 
+      MD5, UPDATETIME, IMAGEFILE, 
+      GRIPPERFILE)
+    values (#{chipcode,jdbcType=VARCHAR}, #{chipnote,jdbcType=VARCHAR}, #{chipwidth,jdbcType=VARCHAR}, 
+      #{chipheight,jdbcType=VARCHAR}, #{chipthinkness,jdbcType=VARCHAR}, #{chippinheight,jdbcType=VARCHAR}, 
+      #{md5,jdbcType=VARCHAR}, #{updatetime,jdbcType=TIMESTAMP}, #{imagefile,jdbcType=VARCHAR}, 
+      #{gripperfile,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertByChip" parameterType="com.example.entity.Chip">
+    insert into chip (CHIPCODE,CHIPNOTE, CHIPWIDTH, CHIPHEIGHT,CHIPTHINKNESS, CHIPPINHEIGHT, MD5,IMAGEFILE)
+    values (#{chipcode,jdbcType=VARCHAR},#{chipnote,jdbcType=VARCHAR}, #{chipwidth,jdbcType=VARCHAR}, #{chipheight,jdbcType=VARCHAR},
+            #{chipthinkness,jdbcType=VARCHAR}, #{chippinheight,jdbcType=VARCHAR}, #{md5,jdbcType=VARCHAR},
+            #{imagefile,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.entity.Chip">
+    insert into chip
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="chipcode != null">
+        CHIPCODE,
+      </if>
+      <if test="chipnote != null">
+        CHIPNOTE,
+      </if>
+      <if test="chipwidth != null">
+        CHIPWIDTH,
+      </if>
+      <if test="chipheight != null">
+        CHIPHEIGHT,
+      </if>
+      <if test="chipthinkness != null">
+        CHIPTHINKNESS,
+      </if>
+      <if test="chippinheight != null">
+        CHIPPINHEIGHT,
+      </if>
+      <if test="md5 != null">
+        MD5,
+      </if>
+      <if test="updatetime != null">
+        UPDATETIME,
+      </if>
+      <if test="imagefile != null">
+        IMAGEFILE,
+      </if>
+      <if test="gripperfile != null">
+        GRIPPERFILE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="chipcode != null">
+        #{chipcode,jdbcType=VARCHAR},
+      </if>
+      <if test="chipnote != null">
+        #{chipnote,jdbcType=VARCHAR},
+      </if>
+      <if test="chipwidth != null">
+        #{chipwidth,jdbcType=VARCHAR},
+      </if>
+      <if test="chipheight != null">
+        #{chipheight,jdbcType=VARCHAR},
+      </if>
+      <if test="chipthinkness != null">
+        #{chipthinkness,jdbcType=VARCHAR},
+      </if>
+      <if test="chippinheight != null">
+        #{chippinheight,jdbcType=VARCHAR},
+      </if>
+      <if test="md5 != null">
+        #{md5,jdbcType=VARCHAR},
+      </if>
+      <if test="updatetime != null">
+        #{updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="imagefile != null">
+        #{imagefile,jdbcType=VARCHAR},
+      </if>
+      <if test="gripperfile != null">
+        #{gripperfile,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.example.entity.ChipExample" resultType="java.lang.Long">
+    select count(*) from chip
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update chip
+    <set>
+      <if test="record.chipcode != null">
+        CHIPCODE = #{record.chipcode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chipnote != null">
+        CHIPNOTE = #{record.chipnote,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chipwidth != null">
+        CHIPWIDTH = #{record.chipwidth,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chipheight != null">
+        CHIPHEIGHT = #{record.chipheight,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chipthinkness != null">
+        CHIPTHINKNESS = #{record.chipthinkness,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chippinheight != null">
+        CHIPPINHEIGHT = #{record.chippinheight,jdbcType=VARCHAR},
+      </if>
+      <if test="record.md5 != null">
+        MD5 = #{record.md5,jdbcType=VARCHAR},
+      </if>
+      <if test="record.updatetime != null">
+        UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.imagefile != null">
+        IMAGEFILE = #{record.imagefile,jdbcType=VARCHAR},
+      </if>
+      <if test="record.gripperfile != null">
+        GRIPPERFILE = #{record.gripperfile,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update chip
+    set CHIPCODE = #{record.chipcode,jdbcType=VARCHAR},
+      CHIPNOTE = #{record.chipnote,jdbcType=VARCHAR},
+      CHIPWIDTH = #{record.chipwidth,jdbcType=VARCHAR},
+      CHIPHEIGHT = #{record.chipheight,jdbcType=VARCHAR},
+      CHIPTHINKNESS = #{record.chipthinkness,jdbcType=VARCHAR},
+      CHIPPINHEIGHT = #{record.chippinheight,jdbcType=VARCHAR},
+      MD5 = #{record.md5,jdbcType=VARCHAR},
+      UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP},
+      IMAGEFILE = #{record.imagefile,jdbcType=VARCHAR},
+      GRIPPERFILE = #{record.gripperfile,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.entity.Chip">
+    update chip
+    <set>
+      <if test="chipnote != null">
+        CHIPNOTE = #{chipnote,jdbcType=VARCHAR},
+      </if>
+      <if test="chipwidth != null">
+        CHIPWIDTH = #{chipwidth,jdbcType=VARCHAR},
+      </if>
+      <if test="chipheight != null">
+        CHIPHEIGHT = #{chipheight,jdbcType=VARCHAR},
+      </if>
+      <if test="chipthinkness != null">
+        CHIPTHINKNESS = #{chipthinkness,jdbcType=VARCHAR},
+      </if>
+      <if test="chippinheight != null">
+        CHIPPINHEIGHT = #{chippinheight,jdbcType=VARCHAR},
+      </if>
+      <if test="md5 != null">
+        MD5 = #{md5,jdbcType=VARCHAR},
+      </if>
+      <if test="updatetime != null">
+        UPDATETIME = #{updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="imagefile != null">
+        IMAGEFILE = #{imagefile,jdbcType=VARCHAR},
+      </if>
+      <if test="gripperfile != null">
+        GRIPPERFILE = #{gripperfile,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where CHIPCODE = #{chipcode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.entity.Chip">
+    update chip
+    set CHIPNOTE = #{chipnote,jdbcType=VARCHAR},
+        CHIPWIDTH = #{chipwidth,jdbcType=VARCHAR},
+        CHIPHEIGHT = #{chipheight,jdbcType=VARCHAR},
+        CHIPTHINKNESS = #{chipthinkness,jdbcType=VARCHAR},
+        CHIPPINHEIGHT = #{chippinheight,jdbcType=VARCHAR},
+        MD5 = #{md5,jdbcType=VARCHAR},
+        IMAGEFILE = #{imagefile,jdbcType=VARCHAR}
+    where CHIPCODE = #{chipcode,jdbcType=VARCHAR}
+  </update>
+  <update id="updategripperfilebychipcode" parameterType="com.example.entity.Chip">
+    update chip
+    set GRIPPERFILE = #{gripperfile,jdbcType=VARCHAR}
+    where CHIPCODE = #{chipcode,jdbcType=VARCHAR}
+  </update>
+  <update id="updatefixtureBychipcode" parameterType="com.example.entity.Chip">
+    update  chip
+    set FIXTURENAME=#{fixturename,jdbcType=VARCHAR},
+        FIXTUREWIDTH=#{fixturewidth,jdbcType=VARCHAR},
+        FIXTUREWIDTHCODE=#{fixturewidthcode,jdbcType=VARCHAR}
+    where CHIPCODE = #{chipcode,jdbcType=VARCHAR}
+  </update>
+</mapper>

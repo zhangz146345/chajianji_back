@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GripperDao">
+  <resultMap id="BaseResultMap" type="com.example.entity.Gripper">
+    <id column="GRIPPERNAME" jdbcType="VARCHAR" property="grippername" />
+    <result column="GRIPPERHEIGHT" jdbcType="VARCHAR" property="gripperheight" />
+    <result column="MD5" jdbcType="VARCHAR" property="md5" />
+    <result column="ISMATCH" jdbcType="VARCHAR" property="ismatch" />
+    <result column="UPDATETIME" jdbcType="TIMESTAMP" property="updatetime" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.example.entity.Gripper">
+    <result column="COMPONENTDATA" jdbcType="LONGVARCHAR" property="componentdata" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    GRIPPERNAME, GRIPPERHEIGHT, MD5, ISMATCH, UPDATETIME
+  </sql>
+  <sql id="Blob_Column_List">
+    COMPONENTDATA
+  </sql>
+  <select id="selectByExampleWithBLOBs" parameterType="com.example.entity.GripperExample" resultMap="ResultMapWithBLOBs">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from gripper
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <if test="limit != null">
+      <if test="offset != null">
+        limit ${offset}, ${limit}
+      </if>
+      <if test="offset == null">
+        limit ${limit}
+      </if>
+    </if>
+  </select>
+  <select id="selectByExample" parameterType="com.example.entity.GripperExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from gripper
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <if test="limit != null">
+      <if test="offset != null">
+        limit ${offset}, ${limit}
+      </if>
+      <if test="offset == null">
+        limit ${limit}
+      </if>
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from gripper
+    where GRIPPERNAME = #{grippername,jdbcType=VARCHAR}
+  </select>
+  <select id="selectAll" resultType="com.example.entity.Gripper">
+    select
+        *
+    from gripper
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from gripper
+    where GRIPPERNAME = #{grippername,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.example.entity.GripperExample">
+    delete from gripper
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.example.entity.Gripper">
+    insert into gripper (GRIPPERNAME, GRIPPERHEIGHT, MD5, 
+      ISMATCH, UPDATETIME, COMPONENTDATA
+      )
+    values (#{grippername,jdbcType=VARCHAR}, #{gripperheight,jdbcType=VARCHAR}, #{md5,jdbcType=VARCHAR}, 
+      #{ismatch,jdbcType=VARCHAR}, #{updatetime,jdbcType=TIMESTAMP}, #{componentdata,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertByGripper" parameterType="com.example.entity.Gripper">
+    insert into gripper (GRIPPERNAME,GRIPPERHEIGHT, MD5, COMPONENTDATA)
+    values (#{grippername,jdbcType=VARCHAR},#{gripperheight,jdbcType=VARCHAR}, #{md5,jdbcType=VARCHAR},  #{componentdata,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.entity.Gripper">
+    insert into gripper
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="grippername != null">
+        GRIPPERNAME,
+      </if>
+      <if test="gripperheight != null">
+        GRIPPERHEIGHT,
+      </if>
+      <if test="md5 != null">
+        MD5,
+      </if>
+      <if test="ismatch != null">
+        ISMATCH,
+      </if>
+      <if test="updatetime != null">
+        UPDATETIME,
+      </if>
+      <if test="componentdata != null">
+        COMPONENTDATA,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="grippername != null">
+        #{grippername,jdbcType=VARCHAR},
+      </if>
+      <if test="gripperheight != null">
+        #{gripperheight,jdbcType=VARCHAR},
+      </if>
+      <if test="md5 != null">
+        #{md5,jdbcType=VARCHAR},
+      </if>
+      <if test="ismatch != null">
+        #{ismatch,jdbcType=VARCHAR},
+      </if>
+      <if test="updatetime != null">
+        #{updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="componentdata != null">
+        #{componentdata,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.example.entity.GripperExample" resultType="java.lang.Long">
+    select count(*) from gripper
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update gripper
+    <set>
+      <if test="record.grippername != null">
+        GRIPPERNAME = #{record.grippername,jdbcType=VARCHAR},
+      </if>
+      <if test="record.gripperheight != null">
+        GRIPPERHEIGHT = #{record.gripperheight,jdbcType=VARCHAR},
+      </if>
+      <if test="record.md5 != null">
+        MD5 = #{record.md5,jdbcType=VARCHAR},
+      </if>
+      <if test="record.ismatch != null">
+        ISMATCH = #{record.ismatch,jdbcType=VARCHAR},
+      </if>
+      <if test="record.updatetime != null">
+        UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.componentdata != null">
+        COMPONENTDATA = #{record.componentdata,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExampleWithBLOBs" parameterType="map">
+    update gripper
+    set GRIPPERNAME = #{record.grippername,jdbcType=VARCHAR},
+      GRIPPERHEIGHT = #{record.gripperheight,jdbcType=VARCHAR},
+      MD5 = #{record.md5,jdbcType=VARCHAR},
+      ISMATCH = #{record.ismatch,jdbcType=VARCHAR},
+      UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP},
+      COMPONENTDATA = #{record.componentdata,jdbcType=LONGVARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update gripper
+    set GRIPPERNAME = #{record.grippername,jdbcType=VARCHAR},
+      GRIPPERHEIGHT = #{record.gripperheight,jdbcType=VARCHAR},
+      MD5 = #{record.md5,jdbcType=VARCHAR},
+      ISMATCH = #{record.ismatch,jdbcType=VARCHAR},
+      UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.entity.Gripper">
+    update gripper
+    <set>
+      <if test="gripperheight != null">
+        GRIPPERHEIGHT = #{gripperheight,jdbcType=VARCHAR},
+      </if>
+      <if test="md5 != null">
+        MD5 = #{md5,jdbcType=VARCHAR},
+      </if>
+      <if test="ismatch != null">
+        ISMATCH = #{ismatch,jdbcType=VARCHAR},
+      </if>
+      <if test="updatetime != null">
+        UPDATETIME = #{updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="componentdata != null">
+        COMPONENTDATA = #{componentdata,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where GRIPPERNAME = #{grippername,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.example.entity.Gripper">
+    update gripper
+    set GRIPPERHEIGHT = #{gripperheight,jdbcType=VARCHAR},
+      MD5 = #{md5,jdbcType=VARCHAR},
+      ISMATCH = #{ismatch,jdbcType=VARCHAR},
+      UPDATETIME = #{updatetime,jdbcType=TIMESTAMP},
+      COMPONENTDATA = #{componentdata,jdbcType=LONGVARCHAR}
+    where GRIPPERNAME = #{grippername,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.entity.Gripper">
+    update gripper
+    set GRIPPERHEIGHT = #{gripperheight,jdbcType=VARCHAR},
+        MD5 = #{md5,jdbcType=VARCHAR},
+        ISMATCH ="未关联",
+        COMPONENTDATA = #{componentdata,jdbcType=LONGVARCHAR}
+    where GRIPPERNAME = #{grippername,jdbcType=VARCHAR}
+  </update>
+  <update id="updatemathchbygrippername" parameterType="java.lang.String">
+    update gripper
+    set
+      ISMATCH = "已关联"
+    where GRIPPERNAME = #{grippername,jdbcType=VARCHAR}
+  </update>
+</mapper>

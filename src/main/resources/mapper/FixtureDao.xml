@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.FixtureDao">
+  <resultMap id="BaseResultMap" type="com.example.entity.Fixture">
+    <id column="FIXTURENAME" jdbcType="VARCHAR" property="fixturename" />
+    <result column="FIXTURETYPE" jdbcType="VARCHAR" property="fixturetype" />
+    <result column="UPDATETIME" jdbcType="TIMESTAMP" property="updatetime" />
+    <result column="LOCATION" jdbcType="VARCHAR" property="location" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    FIXTURENAME, FIXTUREWIDTH, UPDATETIME, `LOCATION`
+  </sql>
+  <select id="selectByExample" parameterType="com.example.entity.FixtureExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from fixture
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <if test="limit != null">
+      <if test="offset != null">
+        limit ${offset}, ${limit}
+      </if>
+      <if test="offset == null">
+        limit ${limit}
+      </if>
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from fixture
+    where FIXTURENAME = #{fixturename,jdbcType=VARCHAR}
+  </select>
+  <select id="selectAll" resultType="com.example.entity.Fixture">
+    select
+      *
+    from fixture
+  </select>
+  <select id="selectByType" parameterType="java.lang.String" resultType="com.example.entity.Fixture">
+    select
+      *
+    from fixture
+    where FIXTURETYPE=#{fixturetype,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from fixture
+    where FIXTURENAME = #{fixturename,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.example.entity.FixtureExample">
+    delete from fixture
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" keyColumn="FIXTURENAME" keyProperty="fixturename" parameterType="com.example.entity.Fixture" useGeneratedKeys="true">
+    insert into fixture (FIXTUREWIDTH, UPDATETIME, `LOCATION`
+      )
+    values (#{fixturewidth,jdbcType=VARCHAR}, #{updatetime,jdbcType=TIMESTAMP}, #{location,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="FIXTURENAME" keyProperty="fixturename" parameterType="com.example.entity.Fixture" useGeneratedKeys="true">
+    insert into fixture
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="fixturewidth != null">
+        FIXTUREWIDTH,
+      </if>
+      <if test="updatetime != null">
+        UPDATETIME,
+      </if>
+      <if test="location != null">
+        `LOCATION`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="fixturewidth != null">
+        #{fixturewidth,jdbcType=VARCHAR},
+      </if>
+      <if test="updatetime != null">
+        #{updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="location != null">
+        #{location,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <insert id="insertByFixture" parameterType="com.example.entity.Fixture">
+    insert  into fixture(FIXTURENAME,FIXTURETYPE,LOCATION)
+    values (#{fixturename,jdbcType=VARCHAR},#{fixturetype,jdbcType=VARCHAR}, #{location,jdbcType=VARCHAR} )
+  </insert>
+  <select id="countByExample" parameterType="com.example.entity.FixtureExample" resultType="java.lang.Long">
+    select count(*) from fixture
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update fixture
+    <set>
+      <if test="record.fixturename != null">
+        FIXTURENAME = #{record.fixturename,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fixturewidth != null">
+        FIXTUREWIDTH = #{record.fixturewidth,jdbcType=VARCHAR},
+      </if>
+      <if test="record.updatetime != null">
+        UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.location != null">
+        `LOCATION` = #{record.location,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update fixture
+    set FIXTURENAME = #{record.fixturename,jdbcType=VARCHAR},
+      FIXTUREWIDTH = #{record.fixturewidth,jdbcType=VARCHAR},
+      UPDATETIME = #{record.updatetime,jdbcType=TIMESTAMP},
+      `LOCATION` = #{record.location,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.entity.Fixture">
+    update fixture
+    <set>
+      <if test="fixturewidth != null">
+        FIXTUREWIDTH = #{fixturewidth,jdbcType=VARCHAR},
+      </if>
+      <if test="updatetime != null">
+        UPDATETIME = #{updatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="location != null">
+        `LOCATION` = #{location,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where FIXTURENAME = #{fixturename,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.entity.Fixture">
+    update fixture
+    set FIXTURETYPE = #{fixturetype,jdbcType=VARCHAR},
+        `LOCATION` = #{location,jdbcType=VARCHAR}
+    where FIXTURENAME = #{fixturename,jdbcType=VARCHAR}
+  </update>
+</mapper>
