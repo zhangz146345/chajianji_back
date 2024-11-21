@@ -59,7 +59,6 @@ public class chajianji {
         return fixturewidthDao.selectAll();
     }
 
-
     @PostMapping("/query/chip")
     public String queryChip(@RequestParam("chipCode") String chipCode) {
         Chip chip =  chipDao.selectByPrimaryKey(chipCode);
@@ -406,6 +405,20 @@ public class chajianji {
             return null;
         }
     }
+
+    @PostMapping("select/fixturewidthcode")
+    public Fixturewidth selectfixturewidthcode(@RequestBody Fixturewidth fixturewidth)
+    {
+        try
+        {
+            return fixturewidthDao.selectByPrimaryKey(fixturewidth.getWidth());
+        }
+        catch (Exception e)
+        {
+            return null;
+        }
+    }
+
 
     @PostMapping("update/chiplist")
     public  String updatechiplist(@RequestBody Chip chip)
