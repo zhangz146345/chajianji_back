@@ -14,15 +14,16 @@ public class Chip implements Serializable {
 
     private String chipnote;
 
+    private String chiplength;
+
     private String chipwidth;
 
     private String chipheight;
 
-    private String chipthinkness;
-
     private String chippinheight;
 
     private String md5;
+
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss",timezone = "GMT+8")
     private Date updatetime;
 
@@ -58,6 +59,10 @@ public class Chip implements Serializable {
         return chipwidth;
     }
 
+    public void setChiplength(String chiplength) {this.chiplength=chiplength;}
+
+    public String getChiplength() {return chiplength;}
+
     public void setChipwidth(String chipwidth) {
         this.chipwidth = chipwidth;
     }
@@ -68,14 +73,6 @@ public class Chip implements Serializable {
 
     public void setChipheight(String chipheight) {
         this.chipheight = chipheight;
-    }
-
-    public String getChipthinkness() {
-        return chipthinkness;
-    }
-
-    public void setChipthinkness(String chipthinkness) {
-        this.chipthinkness = chipthinkness;
     }
 
     public String getChippinheight() {
@@ -146,7 +143,7 @@ public class Chip implements Serializable {
             && (this.getChipnote() == null ? other.getChipnote() == null : this.getChipnote().equals(other.getChipnote()))
             && (this.getChipwidth() == null ? other.getChipwidth() == null : this.getChipwidth().equals(other.getChipwidth()))
             && (this.getChipheight() == null ? other.getChipheight() == null : this.getChipheight().equals(other.getChipheight()))
-            && (this.getChipthinkness() == null ? other.getChipthinkness() == null : this.getChipthinkness().equals(other.getChipthinkness()))
+            && (this.getChiplength() == null ? other.getChiplength() == null : this.getChiplength().equals(other.getChiplength()))
             && (this.getChippinheight() == null ? other.getChippinheight() == null : this.getChippinheight().equals(other.getChippinheight()))
             && (this.getMd5() == null ? other.getMd5() == null : this.getMd5().equals(other.getMd5()))
             && (this.getUpdatetime() == null ? other.getUpdatetime() == null : this.getUpdatetime().equals(other.getUpdatetime()))
@@ -162,7 +159,7 @@ public class Chip implements Serializable {
         result = prime * result + ((getChipnote() == null) ? 0 : getChipnote().hashCode());
         result = prime * result + ((getChipwidth() == null) ? 0 : getChipwidth().hashCode());
         result = prime * result + ((getChipheight() == null) ? 0 : getChipheight().hashCode());
-        result = prime * result + ((getChipthinkness() == null) ? 0 : getChipthinkness().hashCode());
+        result = prime * result + ((getChiplength() == null) ? 0 : getChiplength().hashCode());
         result = prime * result + ((getChippinheight() == null) ? 0 : getChippinheight().hashCode());
         result = prime * result + ((getMd5() == null) ? 0 : getMd5().hashCode());
         result = prime * result + ((getUpdatetime() == null) ? 0 : getUpdatetime().hashCode());
@@ -181,7 +178,7 @@ public class Chip implements Serializable {
         sb.append(", chipnote=").append(chipnote);
         sb.append(", chipwidth=").append(chipwidth);
         sb.append(", chipheight=").append(chipheight);
-        sb.append(", chipthinkness=").append(chipthinkness);
+        sb.append(", chiplength=").append(chiplength);
         sb.append(", chippinheight=").append(chippinheight);
         sb.append(", md5=").append(md5);
         sb.append(", updatetime=").append(updatetime);

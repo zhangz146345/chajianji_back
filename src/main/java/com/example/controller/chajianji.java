@@ -176,11 +176,11 @@ public class chajianji {
         if(!file.isEmpty()) {
             try
             {
-                // 指定元件库保存的路径
+                //指定夹头库临时路径
                 Path destinationPath = Paths.get(gripperextractfilepath).resolve(file.getOriginalFilename());
-                // 保存文件
+                //保存文件
                 Files.copy(file.getInputStream(), destinationPath, StandardCopyOption.REPLACE_EXISTING);
-                //解压元件库
+                //解压夹头库库
                 ZipAndXmlParser zipAndXmlParser =new ZipAndXmlParser();
                 zipAndXmlParser.unzip(destinationPath);
                 //解析xml

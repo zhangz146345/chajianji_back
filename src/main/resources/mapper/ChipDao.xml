@@ -4,9 +4,9 @@
   <resultMap id="BaseResultMap" type="com.example.entity.Chip">
     <id column="CHIPCODE" jdbcType="VARCHAR" property="chipcode" />
     <result column="CHIPNOTE" jdbcType="VARCHAR" property="chipnote" />
+    <result column="CHIPLENGTH" jdbcType="VARCHAR" property="chiplength" />
     <result column="CHIPWIDTH" jdbcType="VARCHAR" property="chipwidth" />
     <result column="CHIPHEIGHT" jdbcType="VARCHAR" property="chipheight" />
-    <result column="CHIPTHINKNESS" jdbcType="VARCHAR" property="chipthinkness" />
     <result column="CHIPPINHEIGHT" jdbcType="VARCHAR" property="chippinheight" />
     <result column="MD5" jdbcType="VARCHAR" property="md5" />
     <result column="UPDATETIME" jdbcType="TIMESTAMP" property="updatetime" />
@@ -75,8 +75,8 @@
     </where>
   </sql>
   <sql id="Base_Column_List">
-    CHIPCODE, CHIPNOTE, CHIPWIDTH, CHIPHEIGHT, CHIPTHINKNESS, CHIPPINHEIGHT, MD5, UPDATETIME, 
-    IMAGEFILE, GRIPPERFILE
+    CHIPCODE, CHIPNOTE, CHIPLENGTH, CHIPWIDTH, CHIPHEIGHT, CHIPPINHEIGHT, MD5, UPDATETIME,
+    IMAGEFILE, GRIPPERFILE,FIXTURENAME,FIXTUREWIDTH,FIXTUREWIDTHCODE
   </sql>
   <select id="selectByExample" parameterType="com.example.entity.ChipExample" resultMap="BaseResultMap">
     select
@@ -132,9 +132,9 @@
       #{gripperfile,jdbcType=VARCHAR})
   </insert>
   <insert id="insertByChip" parameterType="com.example.entity.Chip">
-    insert into chip (CHIPCODE,CHIPNOTE, CHIPWIDTH, CHIPHEIGHT,CHIPTHINKNESS, CHIPPINHEIGHT, MD5,IMAGEFILE)
-    values (#{chipcode,jdbcType=VARCHAR},#{chipnote,jdbcType=VARCHAR}, #{chipwidth,jdbcType=VARCHAR}, #{chipheight,jdbcType=VARCHAR},
-            #{chipthinkness,jdbcType=VARCHAR}, #{chippinheight,jdbcType=VARCHAR}, #{md5,jdbcType=VARCHAR},
+    insert into chip (CHIPCODE,CHIPNOTE, CHIPLENGTH, CHIPWIDTH, CHIPHEIGHT,CHIPPINHEIGHT, MD5,IMAGEFILE)
+    values (#{chipcode,jdbcType=VARCHAR},#{chipnote,jdbcType=VARCHAR}, #{chiplength,jdbcType=VARCHAR}, #{chipwidth,jdbcType=VARCHAR}, #{chipheight,jdbcType=VARCHAR},
+             #{chippinheight,jdbcType=VARCHAR}, #{md5,jdbcType=VARCHAR},
             #{imagefile,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.example.entity.Chip">
@@ -300,9 +300,9 @@
   <update id="updateByPrimaryKey" parameterType="com.example.entity.Chip">
     update chip
     set CHIPNOTE = #{chipnote,jdbcType=VARCHAR},
+        CHIPLENGTH = #{chiplength,jdbcType=VARCHAR},
         CHIPWIDTH = #{chipwidth,jdbcType=VARCHAR},
         CHIPHEIGHT = #{chipheight,jdbcType=VARCHAR},
-        CHIPTHINKNESS = #{chipthinkness,jdbcType=VARCHAR},
         CHIPPINHEIGHT = #{chippinheight,jdbcType=VARCHAR},
         MD5 = #{md5,jdbcType=VARCHAR},
         IMAGEFILE = #{imagefile,jdbcType=VARCHAR}

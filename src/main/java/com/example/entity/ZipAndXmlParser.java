@@ -43,6 +43,7 @@ public class ZipAndXmlParser {
 
         }
     }
+
     public static void extractFile(ZipArchiveInputStream zipIn, String filepath)throws IOException
     {
         try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(filepath)))
@@ -89,21 +90,29 @@ public class ZipAndXmlParser {
                 {
                     chip.setChipnote(node.getTextContent());
                 }
-                else if(node.getNodeName().equals("Width"))
+                else if(node.getNodeName().equals("ChipCube"))
                 {
-                    chip.setChipwidth(node.getTextContent());
-                }
-                else if(node.getNodeName().equals("Height"))
-                {
-                    chip.setChipheight(node.getTextContent());
-                }
-                else if(node.getNodeName().equals("Thinkness"))
-                {
-                    chip.setChipthinkness(node.getTextContent());
-                }
-                else if(node.getNodeName().equals("PinHeight"))
-                {
-                    chip.setChippinheight(node.getTextContent());
+                    NodeList nodes1 = node.getChildNodes();
+                    for(int j=0;j<nodes1.getLength();j++)
+                    {
+                        Node node1 = nodes1.item(j);
+                        if(node1.getNodeName().equals("Length"))
+                        {
+                            chip.setChiplength(node1.getTextContent());
+                        }
+                        else if(node1.getNodeName().equals("Width"))
+                        {
+                            chip.setChipwidth(node1.getTextContent());
+                        }
+                        else if(node1.getNodeName().equals("Height"))
+                        {
+                            chip.setChipheight(node1.getTextContent());
+                        }
+                        else if(node1.getNodeName().equals("PinHeight"))
+                        {
+                            chip.setChippinheight(node1.getTextContent());
+                        }
+                    }
                 }
                 else if(node.getNodeName().equals("ChipTemplates"))
                 {

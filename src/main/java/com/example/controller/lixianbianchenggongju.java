@@ -38,7 +38,7 @@ public class lixianbianchenggongju {
                 Chip chip = chipDao.selectByPrimaryKey(chipcode);
                 if (chip != null)
                 {
-                    chipList.add(chipDao.selectByPrimaryKey(chipcode));
+                    chipList.add(chip);
                 }
             }
             return chipList;
@@ -59,7 +59,7 @@ public class lixianbianchenggongju {
                 Gripper gripper = gripperDao.selectByPrimaryKey(grippercode);
                 if (gripper != null)
                 {
-                    gripperList.add(gripperDao.selectByPrimaryKey(grippercode));
+                    gripperList.add(gripper);
                 }
             }
             return gripperList;
