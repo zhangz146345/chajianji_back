@@ -268,7 +268,7 @@ public class chajianji {
                 {
                     if(chipDao.selectByPrimaryKey(chipcode)==null)
                     {
-                        return "元件库缺失";
+                        return "元件库缺失:"+chipcode;
                     }
                 }
                 for(var chipcode : chipcodelist)
