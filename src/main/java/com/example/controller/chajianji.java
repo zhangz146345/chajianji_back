@@ -1,13 +1,11 @@
 package com.example.controller;
 import com.example.entity.*;
-import com.example.mapper.ChipDao;
-import com.example.mapper.FixtureDao;
-import com.example.mapper.FixturewidthDao;
-import com.example.mapper.GripperDao;
+import com.example.mapper.*;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.var;
 import org.apache.commons.io.FileUtils;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
@@ -18,6 +16,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.NoSuchAlgorithmException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +32,12 @@ public class chajianji {
     private FixtureDao fixtureDao;
     @Resource
     private FixturewidthDao fixturewidthDao;
+
+    @Resource
+    private ShutdownrecordDao shutdownrecordDao;
+
+    @Resource
+    private UtilizationrecordDao utilizationrecordDao;
 
     String gripperfilepath="/www/wwwroot/chajianji/gripper";
     String chipfilepath="/www/wwwroot/chajianji/chip";
@@ -430,6 +435,49 @@ public class chajianji {
         catch (Exception e)
         {
             return "Error occured "+e.getMessage();
+        }
+    }
+
+    @PostMapping("insert/downtimerecord")
+    public String insertdowntimerecord(@RequestBody Shutdownrecord shutdownrecord)
+    {
+        try{
+            shutdownrecordDao.insert(shutdownrecord);
+            return "success";
+        }
+        catch (Exception e)
+        {
+            return "Error occured "+e.getMessage();
+        }
+    }
+
+    @PostMapping("insert/utilizationrecord")
+    public String insertutilizationrecord(@RequestBody Utilizationrecord utilizationrecord)
+    {
+        try{
+            utilizationrecordDao.insert(utilizationrecord);
+            return "success";
+        }
+        catch (Exception e)
+        {
+            return "Error occured "+e.getMessage();
+        }
+    }
+
+    @GetMapping("query/downtimerecord")
+    public List<Shutdownrecord> queryshutdownrecord(@RequestParam String linenumber,
+                                                    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startTime,
+                                                    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endTime)
+    {
+        try{
+            List<Shutdownrecord> shutdownrecordList = shutdownrecordDao.selectByCondition(linenumber, startTime, endTime);
+            //System.out.println(shutdownrecordList);
+            return shutdownrecordList;
+        }
+        catch (Exception e)
+        {
+            //System.out.println("error occured "+e.getMessage());
+            return null;
         }
     }
 
