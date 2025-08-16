@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.var;
 import org.apache.commons.io.FileUtils;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
@@ -22,6 +23,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/chajianji")
+@EnableScheduling
+
 public class chajianji {
 
     @Resource
